@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: GitHub Full Access API
+  description: Complete GitHub API access with authentication
+  version: 1.0.0
+servers: 
+  - url: https://api.github.com
+components:
+  securitySchemes:
+    github_auth:
+      type: http
+      scheme: bearer
+      bearerFormat: "GitHub Personal Access Token"
+security:
+  - github_auth:
+paths: 
+  /user/repos:
+    get:
+      operationId: listUserRepos
+      x.openai.operationType: action
+      summary: List all repositories
+      parameters: 
+        - name: visibility
+          in : query
+          required: false
+          schema:
+            type: string
+            enum: [
+              all, public, private
+            ]
+        - name: sort
+          in : query
+          required: false
+          schema:
+            type: string
+        - name: per_page
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Success
